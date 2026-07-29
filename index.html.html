@@ -1,0 +1,3303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Muslim Hands France — Project Feedback Report</title>
+
+<style>
+:root {
+    --navy: #063b66;
+    --blue: #0877b9;
+    --light-blue: #eaf6fc;
+    --pale-blue: #f5fbfe;
+    --border: #c9dce8;
+    --text: #183247;
+    --muted: #647b8c;
+    --white: #ffffff;
+    --success: #16805c;
+    --danger: #c53b3b;
+    --shadow: 0 10px 30px rgba(6, 59, 102, .08);
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Inter, "Segoe UI", Arial, sans-serif;
+    background: #f3f8fb;
+    color: var(--text);
+    line-height: 1.5;
+}
+
+header {
+    background: linear-gradient(135deg, #063b66, #0877b9);
+    color: white;
+    padding: 18px 5%;
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    box-shadow: 0 4px 18px rgba(0,0,0,.12);
+}
+
+.header-inner {
+    max-width: 1250px;
+    margin: auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+}
+
+.logo-area {
+   width: 80px;
+    height: 80px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+#MHF_logo {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+}
+
+.logo-area img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: none;
+}
+
+.header-title {
+    flex: 1;
+}
+
+.header-title h1 {
+    margin: 0;
+    font-size: 23px;
+    letter-spacing: .2px;
+}
+
+.header-title p {
+    margin: 2px 0 0;
+    opacity: .85;
+    font-size: 13px;
+}
+
+.language-switcher {
+    display: flex;
+    background: rgba(255,255,255,.14);
+    padding: 4px;
+    border-radius: 9px;
+}
+
+.language-switcher button {
+    border: none;
+    background: transparent;
+    color: white;
+    padding: 8px 13px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.language-switcher button.active {
+    background: white;
+    color: var(--navy);
+}
+
+.container {
+    max-width: 1100px;
+    margin: 35px auto 80px;
+    padding: 0 20px;
+}
+
+
+.card {
+    background: white;
+    border-radius: 18px;
+    padding: 30px;
+    margin-bottom: 24px;
+    box-shadow: var(--shadow);
+    border: 1px solid rgba(201,220,232,.6);
+}
+
+.section-heading {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 28px;
+    padding-bottom: 18px;
+    border-bottom: 1px solid #e4edf2;
+}
+
+.section-number {
+    width: 42px;
+    height: 42px;
+    flex-shrink: 0;
+    background: var(--light-blue);
+    color: var(--blue);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+}
+
+.section-heading h2 {
+    margin: 0;
+    color: var(--navy);
+    font-size: 20px;
+}
+
+.section-heading p {
+    margin: 2px 0 0;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.subheading {
+    margin: 28px 0 17px;
+    color: var(--navy);
+    font-size: 16px;
+    font-weight: 700;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 19px;
+}
+
+.grid-3 {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 19px;
+}
+
+.field {
+    margin-bottom: 18px;
+}
+
+.full {
+    grid-column: 1 / -1;
+}
+
+label {
+    display: block;
+    font-weight: 650;
+    margin-bottom: 7px;
+    color: var(--text);
+    font-size: 14px;
+}
+
+.required {
+    color: #d43f3f;
+}
+
+input,
+select,
+textarea {
+    width: 100%;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    padding: 12px 13px;
+    font: inherit;
+    color: var(--text);
+    background: white;
+    outline: none;
+    transition: .2s;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    border-color: var(--blue);
+    box-shadow: 0 0 0 3px rgba(8,119,185,.10);
+}
+
+textarea {
+    resize: vertical;
+    min-height: 105px;
+}
+
+.word-limit {
+    color: var(--muted);
+    font-size: 11px;
+    margin-top: 5px;
+    display: flex;
+    justify-content: space-between;
+}
+
+.counter.over {
+    color: var(--danger);
+    font-weight: 700;
+}
+
+.choice-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px;
+}
+
+.choice {
+    position: relative;
+}
+
+.choice input {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.choice label {
+    cursor: pointer;
+    border: 1px solid var(--border);
+    padding: 9px 14px;
+    border-radius: 30px;
+    background: white;
+    font-size: 13px;
+    font-weight: 600;
+    margin: 0;
+    transition: .2s;
+}
+
+.choice input:checked + label {
+    background: var(--light-blue);
+    color: var(--blue);
+    border-color: var(--blue);
+}
+
+.number-input {
+    position: relative;
+}
+
+.number-input input {
+    padding-right: 55px;
+}
+
+.number-input span {
+    position: absolute;
+    right: 13px;
+    top: 12px;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.rating {
+    display: flex;
+    gap: 7px;
+    flex-direction: row-reverse;
+    justify-content: flex-end;
+}
+
+.rating input {
+    display: none;
+}
+
+.rating label {
+    font-size: 30px;
+    color: #c7d7e1;
+    cursor: pointer;
+    margin: 0;
+    line-height: 1;
+}
+
+.rating label:hover,
+.rating label:hover ~ label,
+.rating input:checked ~ label {
+    color: #f3b73f;
+}
+
+.rating-text {
+    color: var(--muted);
+    font-size: 12px;
+    margin-top: 5px;
+}
+
+.complaint-options {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+}
+
+.checkbox-row {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 11px 13px;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    background: var(--pale-blue);
+}
+
+.checkbox-row input {
+    width: auto;
+}
+
+.dynamic-list {
+    border: 1px dashed var(--border);
+    padding: 15px;
+    border-radius: 12px;
+    background: var(--pale-blue);
+}
+
+.dynamic-row {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr 1fr 1fr 1fr auto;
+    gap: 8px;
+    margin-bottom: 9px;
+    align-items: center;
+}
+
+.dynamic-row input {
+    padding: 9px;
+}
+
+.remove-btn {
+    border: none;
+    background: #feecec;
+    color: var(--danger);
+    border-radius: 7px;
+    padding: 8px 10px;
+    cursor: pointer;
+}
+
+.add-btn {
+    border: 1px solid var(--blue);
+    background: white;
+    color: var(--blue);
+    padding: 9px 14px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 700;
+    margin-top: 4px;
+}
+
+.info-box {
+    background: var(--light-blue);
+    border-left: 4px solid var(--blue);
+    padding: 13px 16px;
+    border-radius: 7px;
+    font-size: 13px;
+    margin-bottom: 20px;
+}
+
+.footer-actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-top: 30px;
+}
+
+button.primary {
+    border: none;
+    background: linear-gradient(135deg, var(--navy), var(--blue));
+    color: white;
+    padding: 14px 26px;
+    border-radius: 9px;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 6px 15px rgba(8,119,185,.22);
+}
+
+button.secondary {
+    border: 1px solid var(--border);
+    background: white;
+    color: var(--navy);
+    padding: 13px 22px;
+    border-radius: 9px;
+    font-weight: 650;
+    cursor: pointer;
+}
+
+.submit-area {
+    text-align: center;
+    background: linear-gradient(135deg, #eaf6fc, white);
+}
+
+.submit-area h2 {
+    color: var(--navy);
+}
+
+.submit-area p {
+    color: var(--muted);
+    max-width: 600px;
+    margin: 0 auto 22px;
+}
+
+.success-message {
+    display: none;
+    background: #eaf8f2;
+    color: var(--success);
+    border: 1px solid #a9ddc7;
+    padding: 15px;
+    border-radius: 10px;
+    margin-top: 18px;
+}
+
+.hidden {
+    display: none !important;
+}
+
+@media(max-width: 800px) {
+    .header-inner {
+        flex-wrap: wrap;
+    }
+
+    .header-title {
+        order: 3;
+        flex-basis: 100%;
+    }
+
+    .grid,
+    .grid-3,
+    .complaint-options {
+        grid-template-columns: 1fr;
+    }
+
+    .dynamic-row {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .card {
+        padding: 22px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="header-inner">
+
+        <!-- LOGO PLACEHOLDER: upload your Muslim Hands France logo and replace the src below -->
+        <div class="logo-area">
+        <img id="MHF_logo" src="MHF_logo.png"alt="Muslim Hands France Logo">
+        </div>
+
+        <div class="header-title">
+            <h1 data-en="Project Feedback Report" data-fr="Rapport de Retour de Projet">
+                Project Feedback Report
+            </h1>
+            <p data-en="Muslim Hands France • Digital Project Reporting Form"
+               data-fr="Muslim Hands France • Formulaire numérique de rapport de projet">
+                Muslim Hands France • Digital Project Reporting Form
+            </p>
+        </div>
+
+        <div class="language-switcher">
+            <button class="active" onclick="setLanguage('en')">EN</button>
+            <button onclick="setLanguage('fr')">FR</button>
+        </div>
+
+    </div>
+</header>
+
+
+<div class="container">
+
+    <div class="progress-wrap">
+        <div class="progress-top">
+            
+            <span id="progressText"></span>
+        </div>
+        <div class="progress-bar">
+            <div class="progress-fill" id="progressFill"></div>
+        </div>
+    </div>
+
+
+<form id="feedbackForm"
+      action="mailto:arushiarora@muslimhands.fr"
+      method="POST"
+      enctype="text/plain">
+
+
+<!-- =========================================================
+     SECTION 1 — PROJECT INFORMATION
+========================================================= -->
+<section class="card">
+
+    <div class="section-heading">
+        <div class="section-number">01</div>
+        <div>
+            <h2 data-en="Project Information" data-fr="Informations sur le projet">Project Information</h2>
+            <p data-en="Basic identification and implementation details"
+               data-fr="Identification et informations générales sur la mise en œuvre">
+               Basic identification and implementation details
+            </p>
+        </div>
+    </div>
+
+    <div class="grid">
+
+        <div class="field">
+            <label data-en="Project Title" data-fr="Titre du projet">
+                Project Title <span class="required">*</span>
+            </label>
+            <input name="project_title" required>
+        </div>
+
+        <div class="field">
+            <label data-en="Project ID / Code" data-fr="ID / Code du projet">
+                Project ID / Code <span class="required">*</span>
+            </label>
+            <input name="project_id" placeholder="e.g. FR-ML-26-ML1-SW-002" required>
+        </div>
+
+        <div class="field">
+            <label data-en="Project Theme" data-fr="Thème du projet">Project Theme <span class="required">*</span></label>
+            <select name="theme" required>
+                <option value="">Select...</option>
+                <option value="Livelihood">Livelihood</option>
+                <option value="WASH">WASH</option>
+                <option value="Emergency">Emergency</option>
+            </select>
+        </div>
+
+        <div class="field">
+            <label data-en="Status" data-fr="Statut">Status</label>
+            <select name="status">
+                <option value="">Select...</option>
+                <option>Active</option>
+                <option>Completed</option>
+                <option>Delayed</option>
+                <option>Suspended</option>
+                <option>Cancelled</option>
+            </select>
+        </div>
+
+        <div class="field">
+            <label data-en="Start Date" data-fr="Date de début">Start Date <span class="required">*</span></label>
+            <input type="date" name="start_date" required>
+        </div>
+
+        <div class="field">
+            <label data-en="End Date" data-fr="Date de fin">End Date <span class="required">*</span></label>
+            <input type="date" name="end_date" required>
+        </div>
+
+        <div class="field">
+            <label data-en="Implementation Organization" data-fr="Organisation de mise en œuvre">
+                Implementation Organization
+            </label>
+            <input name="implementation_organization">
+        </div>
+
+        <div class="field">
+            <label data-en="Region / Area" data-fr="Région / Zone">Region / Area</label>
+            <input name="region">
+        </div>
+
+        <div class="field full">
+            <label data-en="Villages / Cities / Camps / Project Locations"
+                   data-fr="Villages / Villes / Camps / Lieux du projet">
+                Villages / Cities / Camps / Project Locations
+            </label>
+            <input name="locations">
+        </div>
+
+    </div>
+
+    <h3 class="subheading"
+        data-en="Community Demographics"
+        data-fr="Données démographiques de la communauté">
+        Community Demographics
+    </h3>
+
+    <div class="grid-3">
+
+        <div class="field number-input">
+            <label data-en="Total Population" data-fr="Population totale">Total Population</label>
+            <input type="number" min="0" name="total_population">
+            <span>people</span>
+        </div>
+
+        <div class="field number-input">
+            <label data-en="Total Households" data-fr="Nombre total de ménages">Total Households</label>
+            <input type="number" min="0" name="total_households">
+            <span>HH</span>
+        </div>
+
+        <div class="field">
+            <label data-en="Project Contact Name" data-fr="Nom du contact du projet">Project Contact Name</label>
+            <input name="contact_name">
+        </div>
+
+        <div class="field">
+            <label data-en="Contact Email" data-fr="E-mail du contact">Contact Email</label>
+            <input type="email" name="contact_email">
+        </div>
+
+        <div class="field">
+            <label data-en="Contact Phone" data-fr="Téléphone du contact">Contact Phone</label>
+            <input name="contact_phone">
+        </div>
+
+        <div class="field">
+            <label data-en="Contact Position" data-fr="Fonction du contact">Contact Position</label>
+            <input name="contact_position">
+        </div>
+
+    </div>
+
+</section>
+
+
+
+    <!-- ==========================================
+         SECTION HEADER
+    =========================================== -->
+
+    <div class="section-heading">
+
+        <div class="section-number">02</div>
+
+        <div>
+
+            <h2 data-en="Beneficiary Data"
+                data-fr="Données sur les bénéficiaires">
+                Beneficiary Data
+            </h2>
+
+            <p data-en="Enter beneficiary data by gender, age and vulnerability group."
+               data-fr="Saisissez les données des bénéficiaires par sexe, âge et groupe de vulnérabilité.">
+                Enter beneficiary data by gender, age and vulnerability group.
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <!-- ==========================================
+         INFORMATION BOX
+    =========================================== -->
+
+    <div class="info-box">
+
+        <span data-en="Enter the number of beneficiaries for men and women. Age and vulnerability charts are automatically generated, while overall charts combine the male and female data."
+              data-fr="Saisissez le nombre de bénéficiaires hommes et femmes. Les graphiques d'âge et de vulnérabilité sont générés automatiquement, tandis que les graphiques globaux combinent les données des hommes et des femmes.">
+
+            Enter the number of beneficiaries for men and women.
+            Age and vulnerability charts are automatically generated,
+            while overall charts combine the male and female data.
+
+        </span>
+
+    </div>
+
+
+
+    <!-- ==========================================
+         TOTAL BENEFICIARIES
+    =========================================== -->
+
+    <div class="total-beneficiary-box">
+
+        <h3 data-en="Total Direct Beneficiaries"
+            data-fr="Total des bénéficiaires directs">
+            Total Direct Beneficiaries
+        </h3>
+
+        <div class="horizontal-input">
+
+            <label for="totalBeneficiaries">
+                Total number of beneficiaries
+            </label>
+
+            <input
+                type="number"
+                min="0"
+                value="0"
+                name="total_direct_beneficiaries"
+                id="totalBeneficiaries"
+                required
+            >
+
+            <span>people</span>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- ==========================================
+         GENDER BRANCHES
+    =========================================== -->
+
+    <div class="gender-container">
+
+
+        <!-- ======================================
+             MEN
+        ======================================= -->
+
+        <div class="gender-section">
+
+            <div class="gender-header">
+
+                <div class="gender-icon">
+                    ♂
+                </div>
+
+                <div>
+
+                    <h3 data-en="Men"
+                        data-fr="Hommes">
+                        Men
+                    </h3>
+
+                    <p data-en="Enter data for male beneficiaries."
+                       data-fr="Saisissez les données pour les bénéficiaires hommes.">
+                        Enter data for male beneficiaries.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- MEN TOTAL -->
+
+            <div class="gender-total-input">
+
+                <label>
+                    Total Male Beneficiaries
+                </label>
+
+                <input
+                    type="number"
+                    min="0"
+                    value="0"
+                    name="direct_male"
+                    id="maleBeneficiaries"
+                >
+
+                <span>people</span>
+
+            </div>
+
+
+
+            <!-- ==================================
+                 MEN — AGE INPUTS
+            =================================== -->
+
+            <div class="data-card">
+
+                <div class="data-card-header">
+
+                    <h4 data-en="Age at Entry — Men"
+                        data-fr="Âge à l'entrée — Hommes">
+                        Age at Entry — Men
+                    </h4>
+
+                    <p>
+                        Enter the number of male beneficiaries
+                        in each age category.
+                    </p>
+
+                </div>
+
+
+                <!-- INPUTS AT BOTTOM / HORIZONTAL -->
+
+                <div class="input-row">
+
+                    <div class="data-input">
+
+                        <label>Under 18</label>
+
+                        <input
+                            type="number"
+                            min="0"
+                            value="0"
+                            name="male_age_under_18"
+                            class="male-age-input"
+                            data-index="0"
+                        >
+
+                    </div>
+
+
+                    <div class="data-input">
+
+                        <label>18–30</label>
+
+                        <input
+                            type="number"
+                            min="0"
+                            value="0"
+                            name="male_age_18_30"
+                            class="male-age-input"
+                            data-index="1"
+                        >
+
+                    </div>
+
+
+                    <div class="data-input">
+
+                        <label>31–60</label>
+
+                        <input
+                            type="number"
+                            min="0"
+                            value="0"
+                            name="male_age_31_60"
+                            class="male-age-input"
+                            data-index="2"
+                        >
+
+                    </div>
+
+
+                    <div class="data-input">
+
+                        <label>61+</label>
+
+                        <input
+                            type="number"
+                            min="0"
+                            value="0"
+                            name="male_age_over_61"
+                            class="male-age-input"
+                            data-index="3"
+                        >
+
+                    </div>
+
+
+                    <div class="data-input">
+
+                        <label>Not specified</label>
+
+                        <input
+                            type="number"
+                            min="0"
+                            value="0"
+                            name="male_age_other"
+                            class="male-age-input"
+                            data-index="4"
+                        >
+
+                    </div>
+
+                </div>
+
+
+                <!-- MEN AGE LINE CHART -->
+
+                <div class="chart-wrapper">
+
+                    <canvas id="maleAgeChart"></canvas>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- ==================================
+                 MEN — VULNERABILITY INPUTS
+            =================================== -->
+
+            <div class="data-card">
+
+                <div class="data-card-header">
+
+                    <h4>
+                        Vulnerability & Inclusion — Men
+                    </h4>
+
+                    <p>
+                        Enter the number of male beneficiaries
+                        belonging to each group.
+                    </p>
+
+                </div>
+
+
+                <!-- INPUTS AT BOTTOM / HORIZONTAL -->
+
+                <div class="input-row">
+
+                    <div class="data-input">
+
+                        <label>Persons with Disabilities</label>
+
+                        <input
+                            type="number"
+                            min="0"
+                            value="0"
+                            name="male_disabled"
+                            class="male-vulnerability-input"
+                            data-index="0"
+                        >
+
+                    </div>
+
+
+                    <div class="data-input">
+
+                        <label>Orphans</label>
+
+                        <input
+                            type="number"
+                            min="0"
+                            value="0"
+                            name="male_orphans"
+                            class="male-vulnerability-input"
+                            data-index="1"
+                        >
+
+                    </div>
+
+
+                    <div class="data-input">
+
+                        <label>Refugees</label>
+
+                        <input
+                            type="number"
+                            min="0"
+                            value="0"
+                            name="male_refugees"
+                            class="male-vulnerability-input"
+                            data-index="2"
+                        >
+
+                    </div>
+
+
+                    <div class="data-input">
+
+                        <label>IDPs</label>
+
+                        <input
+                            type="number"
+                            min="0"
+                            value="0"
+                            name="male_idps"
+                            class="male-vulnerability-input"
+                            data-index="3"
+                        >
+
+                    </div>
+
+
+                    <div class="data-input">
+
+                        <label>Indigenous Peoples</label>
+
+                        <input
+                            type="number"
+                            min="0"
+                            value="0"
+                            name="male_indigenous"
+                            class="male-vulnerability-input"
+                            data-index="4"
+                        >
+
+                    </div>
+
+
+                    <div class="data-input">
+
+                        <label>Other Vulnerable Groups</label>
+
+                        <input
+                            type="number"
+                            min="0"
+                            value="0"
+                            name="male_other_vulnerable"
+                            class="male-vulnerability-input"
+                            data-index="5"
+                        >
+
+                    </div>
+
+                </div>
+
+
+                <!-- MEN VULNERABILITY BAR CHART -->
+
+                <div class="chart-wrapper vulnerability-chart">
+
+                    <canvas id="maleVulnerabilityChart"></canvas>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- ======================================
+             WOMEN
+        ======================================= -->
+
+        <div class="gender-section">
+
+            <div class="gender-header">
+
+                <div class="gender-icon">
+                    ♀
+                </div>
+
+                <div>
+
+                    <h3 data-en="Women"
+                        data-fr="Femmes">
+                        Women
+                    </h3>
+
+                    <p data-en="Enter data for female beneficiaries."
+                       data-fr="Saisissez les données pour les bénéficiaires femmes.">
+                        Enter data for female beneficiaries.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- WOMEN TOTAL -->
+
+            <div class="gender-total-input">
+
+                <label>
+                    Total Female Beneficiaries
+                </label>
+
+                <input
+                    type="number"
+                    min="0"
+                    value="0"
+                    name="direct_female"
+                    id="femaleBeneficiaries"
+                >
+
+                <span>people</span>
+
+            </div>
+
+
+
+            <!-- ==================================
+                 WOMEN — AGE INPUTS
+            =================================== -->
+
+            <div class="data-card">
+
+                <div class="data-card-header">
+
+                    <h4>
+                        Age at Entry — Women
+                    </h4>
+
+                    <p>
+                        Enter the number of female beneficiaries
+                        in each age category.
+                    </p>
+
+                </div>
+
+
+                <div class="input-row">
+
+                    <div class="data-input">
+
+                        <label>Under 18</label>
+
+                        <input
+                            type="number"
+                            min="0"
+                            value="0"
+                            name="female_age_under_18"
+                            class="female-age-input"
+                            data-index="0"
+                        >
+
+                    </div>
+
+
+                    <div class="data-input">
+
+                        <label>18–30</label>
+
+                        <input
+                            type="number"
+                            min="0"
+                            value="0"
+                            name="female_age_18_30"
+                            class="female-age-input"
+                            data-index="1"
+                        >
+
+                    </div>
+
+
+                    <div class="data-input">
+
+                        <label>31–60</label>
+
+                        <input
+                            type="number"
+                            min="0"
+                            value="0"
+                            name="female_age_31_60"
+                            class="female-age-input"
+                            data-index="2"
+                        >
+
+                    </div>
+
+
+                    <div class="data-input">
+
+                        <label>61+</label>
+
+                        <input
+                            type="number"
+                            min="0"
+                            value="0"
+                            name="female_age_over_61"
+                            class="female-age-input"
+                            data-index="3"
+                        >
+
+                    </div>
+
+
+                    <div class="data-input">
+
+                        <label>Not specified</label>
+
+                        <input
+                            type="number"
+                            min="0"
+                            value="0"
+                            name="female_age_other"
+                            class="female-age-input"
+                            data-index="4"
+                        >
+
+                    </div>
+
+                </div>
+
+
+                <!-- WOMEN AGE LINE CHART -->
+
+                <div class="chart-wrapper">
+
+                    <canvas id="femaleAgeChart"></canvas>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- ==================================
+                 WOMEN — VULNERABILITY INPUTS
+            =================================== -->
+
+            <div class="data-card">
+
+                <div class="data-card-header">
+
+                    <h4>
+                        Vulnerability & Inclusion — Women
+                    </h4>
+
+                    <p>
+                        Enter the number of female beneficiaries
+                        belonging to each group.
+                    </p>
+
+                </div>
+
+
+                <div class="input-row">
+
+                    <div class="data-input">
+
+                        <label>Persons with Disabilities</label>
+
+                        <input
+                            type="number"
+                            min="0"
+                            value="0"
+                            name="female_disabled"
+                            class="female-vulnerability-input"
+                            data-index="0"
+                        >
+
+                    </div>
+
+
+                    <div class="data-input">
+
+                        <label>Orphans</label>
+
+                        <input
+                            type="number"
+                            min="0"
+                            value="0"
+                            name="female_orphans"
+                            class="female-vulnerability-input"
+                            data-index="1"
+                        >
+
+                    </div>
+
+
+                    <div class="data-input">
+
+                        <label>Refugees</label>
+
+                        <input
+                            type="number"
+                            min="0"
+                            value="0"
+                            name="female_refugees"
+                            class="female-vulnerability-input"
+                            data-index="2"
+                        >
+
+                    </div>
+
+
+                    <div class="data-input">
+
+                        <label>IDPs</label>
+
+                        <input
+                            type="number"
+                            min="0"
+                            value="0"
+                            name="female_idps"
+                            class="female-vulnerability-input"
+                            data-index="3"
+                        >
+
+                    </div>
+
+
+                    <div class="data-input">
+
+                        <label>Indigenous Peoples</label>
+
+                        <input
+                            type="number"
+                            min="0"
+                            value="0"
+                            name="female_indigenous"
+                            class="female-vulnerability-input"
+                            data-index="4"
+                        >
+
+                    </div>
+
+
+                    <div class="data-input">
+
+                        <label>Other Vulnerable Groups</label>
+
+                        <input
+                            type="number"
+                            min="0"
+                            value="0"
+                            name="female_other_vulnerable"
+                            class="female-vulnerability-input"
+                            data-index="5"
+                        >
+
+                    </div>
+
+                </div>
+
+
+                <!-- WOMEN VULNERABILITY BAR CHART -->
+
+                <div class="chart-wrapper vulnerability-chart">
+
+                    <canvas id="femaleVulnerabilityChart"></canvas>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- ==========================================
+         OVERALL BENEFICIARIES
+    =========================================== -->
+
+    <div class="overall-section">
+
+        <div class="section-heading">
+
+            <div class="section-number">
+                Σ
+            </div>
+
+            <div>
+
+                <h3 data-en="Overall Beneficiary Overview"
+                    data-fr="Vue d'ensemble des bénéficiaires">
+                    Overall Beneficiary Overview
+                </h3>
+
+                <p data-en="Automatically calculated by combining male and female data."
+                   data-fr="Calculé automatiquement en combinant les données des hommes et des femmes.">
+                    Automatically calculated by combining male and female data.
+                </p>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- ==================================
+             OVERALL AGE LINE CHART
+        =================================== -->
+
+        <div class="data-card">
+
+            <div class="data-card-header">
+
+                <h4>
+                    Age at Entry — All Beneficiaries
+                </h4>
+
+                <p>
+                    Automatically calculated as Men + Women.
+                </p>
+
+            </div>
+
+            <div class="chart-wrapper">
+
+                <canvas id="overallAgeChart"></canvas>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- ==================================
+             OVERALL VULNERABILITY BAR CHART
+        =================================== -->
+
+        <div class="data-card">
+
+            <div class="data-card-header">
+
+                <h4>
+                    Vulnerability & Inclusion — All Beneficiaries
+                </h4>
+
+                <p>
+                    Automatically calculated as Men + Women.
+                </p>
+
+            </div>
+
+            <div class="chart-wrapper vulnerability-chart">
+
+                <canvas id="overallVulnerabilityChart"></canvas>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- ==========================================
+     CHART.JS
+     Make sure this appears ONCE in your HTML
+=========================================== -->
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+
+<script>
+
+document.addEventListener("DOMContentLoaded", function () {
+
+
+    /* ==========================================
+       LABELS
+    =========================================== */
+
+    const ageLabels = [
+        "Under 18",
+        "18–30",
+        "31–60",
+        "61+",
+        "Not specified"
+    ];
+
+
+    const vulnerabilityLabels = [
+        "Persons with Disabilities",
+        "Orphans",
+        "Refugees",
+        "IDPs",
+        "Indigenous Peoples",
+        "Other Vulnerable Groups"
+    ];
+
+
+
+    /* ==========================================
+       GET INPUTS
+    =========================================== */
+
+    const maleAgeInputs =
+        document.querySelectorAll(".male-age-input");
+
+    const femaleAgeInputs =
+        document.querySelectorAll(".female-age-input");
+
+    const maleVulnerabilityInputs =
+        document.querySelectorAll(".male-vulnerability-input");
+
+    const femaleVulnerabilityInputs =
+        document.querySelectorAll(".female-vulnerability-input");
+
+
+
+    /* ==========================================
+       HELPER FUNCTION
+       GET VALUES FROM INPUTS
+    =========================================== */
+
+    function getInputValues(inputs) {
+
+        return Array.from(inputs).map(function (input) {
+
+            return Number(input.value) || 0;
+
+        });
+
+    }
+
+
+
+    /* ==========================================
+       INITIAL DATA
+    =========================================== */
+
+    let maleAgeData =
+        getInputValues(maleAgeInputs);
+
+    let femaleAgeData =
+        getInputValues(femaleAgeInputs);
+
+    let maleVulnerabilityData =
+        getInputValues(maleVulnerabilityInputs);
+
+    let femaleVulnerabilityData =
+        getInputValues(femaleVulnerabilityInputs);
+
+
+
+    /* ==========================================
+       CALCULATE OVERALL DATA
+    =========================================== */
+
+    function calculateOverall(
+        maleData,
+        femaleData
+    ) {
+
+        return maleData.map(function (
+            value,
+            index
+        ) {
+
+            return value +
+                (femaleData[index] || 0);
+
+        });
+
+    }
+
+
+
+    /* ==========================================
+       1. MEN — AGE LINE CHART
+    =========================================== */
+
+    const maleAgeChart =
+        new Chart(
+            document.getElementById(
+                "maleAgeChart"
+            ),
+            {
+
+                type: "line",
+
+                data: {
+
+                    labels: ageLabels,
+
+                    datasets: [{
+
+                        label:
+                            "Male Beneficiaries",
+
+                        data:
+                            maleAgeData,
+
+                        tension: 0.35,
+
+                        fill: false,
+
+                        pointRadius: 5,
+
+                        pointHoverRadius: 7
+
+                    }]
+
+                },
+
+                options: {
+
+                    responsive: true,
+
+                    maintainAspectRatio: false,
+
+                    scales: {
+
+                        y: {
+
+                            beginAtZero: true,
+
+                            ticks: {
+                                precision: 0
+                            },
+
+                            title: {
+
+                                display: true,
+
+                                text:
+                                    "Number of Beneficiaries"
+
+                            }
+
+                        },
+
+                        x: {
+
+                            title: {
+
+                                display: true,
+
+                                text:
+                                    "Age at Entry"
+
+                            }
+
+                        }
+
+                    },
+
+                    plugins: {
+
+                        legend: {
+                            display: false
+                        }
+
+                    }
+
+                }
+
+            }
+        );
+
+
+
+    /* ==========================================
+       2. WOMEN — AGE LINE CHART
+    =========================================== */
+
+    const femaleAgeChart =
+        new Chart(
+            document.getElementById(
+                "femaleAgeChart"
+            ),
+            {
+
+                type: "line",
+
+                data: {
+
+                    labels: ageLabels,
+
+                    datasets: [{
+
+                        label:
+                            "Female Beneficiaries",
+
+                        data:
+                            femaleAgeData,
+
+                        tension: 0.35,
+
+                        fill: false,
+
+                        pointRadius: 5,
+
+                        pointHoverRadius: 7
+
+                    }]
+
+                },
+
+                options: {
+
+                    responsive: true,
+
+                    maintainAspectRatio: false,
+
+                    scales: {
+
+                        y: {
+
+                            beginAtZero: true,
+
+                            ticks: {
+                                precision: 0
+                            },
+
+                            title: {
+
+                                display: true,
+
+                                text:
+                                    "Number of Beneficiaries"
+
+                            }
+
+                        },
+
+                        x: {
+
+                            title: {
+
+                                display: true,
+
+                                text:
+                                    "Age at Entry"
+
+                            }
+
+                        }
+
+                    },
+
+                    plugins: {
+
+                        legend: {
+                            display: false
+                        }
+
+                    }
+
+                }
+
+            }
+        );
+
+
+
+    /* ==========================================
+       3. OVERALL — AGE LINE CHART
+       MEN + WOMEN
+    =========================================== */
+
+    const overallAgeChart =
+        new Chart(
+            document.getElementById(
+                "overallAgeChart"
+            ),
+            {
+
+                type: "line",
+
+                data: {
+
+                    labels: ageLabels,
+
+                    datasets: [{
+
+                        label:
+                            "All Beneficiaries",
+
+                        data:
+                            calculateOverall(
+                                maleAgeData,
+                                femaleAgeData
+                            ),
+
+                        tension: 0.35,
+
+                        fill: false,
+
+                        pointRadius: 5,
+
+                        pointHoverRadius: 7
+
+                    }]
+
+                },
+
+                options: {
+
+                    responsive: true,
+
+                    maintainAspectRatio: false,
+
+                    scales: {
+
+                        y: {
+
+                            beginAtZero: true,
+
+                            ticks: {
+                                precision: 0
+                            },
+
+                            title: {
+
+                                display: true,
+
+                                text:
+                                    "Number of Beneficiaries"
+
+                            }
+
+                        },
+
+                        x: {
+
+                            title: {
+
+                                display: true,
+
+                                text:
+                                    "Age at Entry"
+
+                            }
+
+                        }
+
+                    },
+
+                    plugins: {
+
+                        legend: {
+                            display: false
+                        }
+
+                    }
+
+                }
+
+            }
+        );
+
+
+
+    /* ==========================================
+       4. MEN — VULNERABILITY BAR CHART
+    =========================================== */
+
+    const maleVulnerabilityChart =
+        new Chart(
+            document.getElementById(
+                "maleVulnerabilityChart"
+            ),
+            {
+
+                type: "bar",
+
+                data: {
+
+                    labels:
+                        vulnerabilityLabels,
+
+                    datasets: [{
+
+                        label:
+                            "Male Beneficiaries",
+
+                        data:
+                            maleVulnerabilityData,
+
+                        borderWidth: 1
+
+                    }]
+
+                },
+
+                options: {
+
+                    responsive: true,
+
+                    maintainAspectRatio: false,
+
+                    scales: {
+
+                        y: {
+
+                            beginAtZero: true,
+
+                            ticks: {
+                                precision: 0
+                            },
+
+                            title: {
+
+                                display: true,
+
+                                text:
+                                    "Number of Beneficiaries"
+
+                            }
+
+                        },
+
+                        x: {
+
+                            title: {
+
+                                display: true,
+
+                                text:
+                                    "Vulnerability & Inclusion Group"
+
+                            }
+
+                        }
+
+                    },
+
+                    plugins: {
+
+                        legend: {
+                            display: false
+                        }
+
+                    }
+
+                }
+
+            }
+        );
+
+
+
+    /* ==========================================
+       5. WOMEN — VULNERABILITY BAR CHART
+    =========================================== */
+
+    const femaleVulnerabilityChart =
+        new Chart(
+            document.getElementById(
+                "femaleVulnerabilityChart"
+            ),
+            {
+
+                type: "bar",
+
+                data: {
+
+                    labels:
+                        vulnerabilityLabels,
+
+                    datasets: [{
+
+                        label:
+                            "Female Beneficiaries",
+
+                        data:
+                            femaleVulnerabilityData,
+
+                        borderWidth: 1
+
+                    }]
+
+                },
+
+                options: {
+
+                    responsive: true,
+
+                    maintainAspectRatio: false,
+
+                    scales: {
+
+                        y: {
+
+                            beginAtZero: true,
+
+                            ticks: {
+                                precision: 0
+                            },
+
+                            title: {
+
+                                display: true,
+
+                                text:
+                                    "Number of Beneficiaries"
+
+                            }
+
+                        },
+
+                        x: {
+
+                            title: {
+
+                                display: true,
+
+                                text:
+                                    "Vulnerability & Inclusion Group"
+
+                            }
+
+                        }
+
+                    },
+
+                    plugins: {
+
+                        legend: {
+                            display: false
+                        }
+
+                    }
+
+                }
+
+            }
+        );
+
+
+
+    /* ==========================================
+       6. OVERALL — VULNERABILITY BAR CHART
+       MEN + WOMEN
+    =========================================== */
+
+    const overallVulnerabilityChart =
+        new Chart(
+            document.getElementById(
+                "overallVulnerabilityChart"
+            ),
+            {
+
+                type: "bar",
+
+                data: {
+
+                    labels:
+                        vulnerabilityLabels,
+
+                    datasets: [{
+
+                        label:
+                            "All Beneficiaries",
+
+                        data:
+                            calculateOverall(
+                                maleVulnerabilityData,
+                                femaleVulnerabilityData
+                            ),
+
+                        borderWidth: 1
+
+                    }]
+
+                },
+
+                options: {
+
+                    responsive: true,
+
+                    maintainAspectRatio: false,
+
+                    scales: {
+
+                        y: {
+
+                            beginAtZero: true,
+
+                            ticks: {
+                                precision: 0
+                            },
+
+                            title: {
+
+                                display: true,
+
+                                text:
+                                    "Number of Beneficiaries"
+
+                            }
+
+                        },
+
+                        x: {
+
+                            title: {
+
+                                display: true,
+
+                                text:
+                                    "Vulnerability & Inclusion Group"
+
+                            }
+
+                        }
+
+                    },
+
+                    plugins: {
+
+                        legend: {
+                            display: false
+                        }
+
+                    }
+
+                }
+
+            }
+        );
+
+
+
+    /* ==========================================
+       UPDATE ALL CHARTS
+    =========================================== */
+
+    function updateAllCharts() {
+
+
+        /* GET FRESH VALUES */
+
+        maleAgeData =
+            getInputValues(
+                maleAgeInputs
+            );
+
+        femaleAgeData =
+            getInputValues(
+                femaleAgeInputs
+            );
+
+        maleVulnerabilityData =
+            getInputValues(
+                maleVulnerabilityInputs
+            );
+
+        femaleVulnerabilityData =
+            getInputValues(
+                femaleVulnerabilityInputs
+            );
+
+
+        /* MEN AGE */
+
+        maleAgeChart.data.datasets[0].data =
+            maleAgeData;
+
+        maleAgeChart.update();
+
+
+        /* WOMEN AGE */
+
+        femaleAgeChart.data.datasets[0].data =
+            femaleAgeData;
+
+        femaleAgeChart.update();
+
+
+        /* OVERALL AGE */
+
+        overallAgeChart.data.datasets[0].data =
+            calculateOverall(
+                maleAgeData,
+                femaleAgeData
+            );
+
+        overallAgeChart.update();
+
+
+        /* MEN VULNERABILITY */
+
+        maleVulnerabilityChart
+            .data
+            .datasets[0]
+            .data =
+                maleVulnerabilityData;
+
+        maleVulnerabilityChart.update();
+
+
+        /* WOMEN VULNERABILITY */
+
+        femaleVulnerabilityChart
+            .data
+            .datasets[0]
+            .data =
+                femaleVulnerabilityData;
+
+        femaleVulnerabilityChart.update();
+
+
+        /* OVERALL VULNERABILITY */
+
+        overallVulnerabilityChart
+            .data
+            .datasets[0]
+            .data =
+                calculateOverall(
+                    maleVulnerabilityData,
+                    femaleVulnerabilityData
+                );
+
+        overallVulnerabilityChart.update();
+
+    }
+
+
+
+    /* ==========================================
+       LISTEN FOR ALL INPUT CHANGES
+    =========================================== */
+
+    const allDataInputs =
+        document.querySelectorAll(
+            ".male-age-input, " +
+            ".female-age-input, " +
+            ".male-vulnerability-input, " +
+            ".female-vulnerability-input"
+        );
+
+
+    allDataInputs.forEach(function (input) {
+
+        input.addEventListener(
+            "input",
+            updateAllCharts
+        );
+
+    });
+
+
+    /* ==========================================
+       INITIAL CHART UPDATE
+    =========================================== */
+
+    updateAllCharts();
+
+
+});
+
+</script>
+
+
+
+
+
+<!-- =========================================================
+     SECTION 3 — PROJECT OUTPUTS
+========================================================= -->
+
+<section class="card">
+
+    <div class="section-heading">
+        <div class="section-number">03</div>
+        <div>
+            <h2 data-en="Project Outputs & Delivery"
+                data-fr="Résultats et mise en œuvre du projet">
+                Project Outputs & Delivery
+            </h2>
+            <p data-en="Record what was actually delivered"
+               data-fr="Enregistrez ce qui a réellement été fourni">
+               Record what was actually delivered
+            </p>
+        </div>
+    </div>
+
+    <div class="field">
+        <label data-en="Project Items / Services Delivered"
+               data-fr="Articles / Services fournis">
+            Project Items / Services Delivered
+        </label>
+
+        <div class="dynamic-list" id="outputsList">
+
+            <div class="dynamic-row">
+                <input name="output_item[]" placeholder="Item / service">
+                <input name="output_quantity[]" placeholder="Quantity Produced">
+                <input name="output_unit[]" placeholder="Unit per person">
+                <input name="output_actual[]" placeholder="Actual delivered">
+                <button type="button" class="remove-btn" onclick="removeRow(this)">×</button>
+            </div>
+
+        </div>
+
+        <button type="button" class="add-btn" onclick="addOutput()">
+            + Add item
+        </button>
+    </div>
+
+    <div class="grid">
+
+        <div class="field">
+            <label>Were all planned activities completed?</label>
+            <div class="choice-grid">
+                <div class="choice">
+                    <input type="radio" id="allYes" name="activities_completed" value="Yes">
+                    <label for="allYes">Yes</label>
+                </div>
+                <div class="choice">
+                    <input type="radio" id="allNo" name="activities_completed" value="No">
+                    <label for="allNo">No</label>
+                </div>
+                <div class="choice">
+                    <input type="radio" id="allPartial" name="activities_completed" value="Partially">
+                    <label for="allPartial">Partially</label>
+                </div>
+            </div>
+        </div>
+
+        <div class="field">
+            <label>Overall delivery against plan</label>
+            <div class="rating">
+                <input type="radio" id="delivery5" name="delivery_rating" value="5">
+                <label for="delivery5">★</label>
+                <input type="radio" id="delivery4" name="delivery_rating" value="4">
+                <label for="delivery4">★</label>
+                <input type="radio" id="delivery3" name="delivery_rating" value="3">
+                <label for="delivery3">★</label>
+                <input type="radio" id="delivery2" name="delivery_rating" value="2">
+                <label for="delivery2">★</label>
+                <input type="radio" id="delivery1" name="delivery_rating" value="1">
+                <label for="delivery1">★</label>
+            </div>
+            <div class="rating-text">1 = Very low · 5 = Excellent</div>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================================================
+     SECTION 4 — FINANCIAL DATA
+========================================================= -->
+
+<section class="card">
+
+    <div class="section-heading">
+        <div class="section-number">04</div>
+        <div>
+            <h2 data-en="Financial Data" data-fr="Données financières">Financial Data</h2>
+            <p data-en="Budget, expenditure and variance"
+               data-fr="Budget, dépenses et écart">
+               Budget, expenditure and variance
+            </p>
+        </div>
+    </div>
+
+    <div class="grid">
+
+        <div class="field">
+            <label>Local Currency</label>
+            <input name="currency" placeholder="e.g. XOF, LKR, EUR">
+        </div>
+
+        <div class="field">
+            <label>Approved Budget — Local Currency</label>
+            <input type="number" step="0.01" min="0" name="approved_budget_local">
+        </div>
+
+        <div class="field">
+            <label>Actual Expenditure — Local Currency</label>
+            <input type="number" step="0.01" min="0" name="actual_expenditure_local">
+        </div>
+
+        <div class="field">
+            <label>Variance — Local Currency</label>
+            <input type="number" step="0.01" name="variance_local">
+        </div>
+
+        <div class="field">
+            <label>Approved Budget — EUR</label>
+            <input type="number" step="0.01" min="0" name="approved_budget_eur">
+        </div>
+
+        <div class="field">
+            <label>Actual Expenditure — EUR</label>
+            <input type="number" step="0.01" min="0" name="actual_expenditure_eur">
+        </div>
+
+        <div class="field">
+            <label>Variance — EUR</label>
+            <input type="number" step="0.01" name="variance_eur">
+        </div>
+
+        <div class="field">
+            <label>Payment Schedule</label>
+            <select name="payment_schedule">
+                <option value="">Select...</option>
+                <option>Single payment</option>
+                <option>Two instalments</option>
+                <option>Three or more instalments</option>
+                <option>Other</option>
+            </select>
+        </div>
+
+        <div class="field full">
+            <label>Financial Comments / Variance Explanation</label>
+            <textarea name="financial_comments"></textarea>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================================================
+     SECTION 5 — RATINGS & MULTIPLE CHOICE
+========================================================= -->
+
+<section class="card">
+
+    <div class="section-heading">
+        <div class="section-number">05</div>
+        <div>
+            <h2 data-en="Performance, Sustainability & Accountability"
+                data-fr="Performance, durabilité et responsabilité">
+                Performance, Sustainability & Accountability
+            </h2>
+            <p data-en="Structured answers for consistent reporting across all projects"
+               data-fr="Réponses structurées pour des rapports cohérents sur tous les projets">
+               Structured answers for consistent reporting across all projects
+            </p>
+        </div>
+    </div>
+
+
+    <h3 class="subheading">MH Programme Strategy</h3>
+
+    
+
+    <div class="field">
+        <label>Which strategic areas did the project contribute to?</label>
+
+        <div class="choice-grid">
+            <div class="choice">
+                <input type="checkbox" id="sLivelihood" name="strategy_areas" value="Livelihoods">
+                <label for="sLivelihood">Livelihoods</label>
+            </div>
+
+            <div class="choice">
+                <input type="checkbox" id="sResilience" name="strategy_areas" value="Community resilience">
+                <label for="sResilience">Community resilience</label>
+            </div>
+
+            <div class="choice">
+                <input type="checkbox" id="sEmergency" name="strategy_areas" value="Emergency response">
+                <label for="sEmergency">Emergency response</label>
+            </div>
+
+            <div class="choice">
+                <input type="checkbox" id="sFood" name="strategy_areas" value="Food security">
+                <label for="sFood">Food security</label>
+            </div>
+
+            <div class="choice">
+                <input type="checkbox" id="sHealth" name="strategy_areas" value="Health">
+                <label for="sHealth">Health</label>
+            </div>
+
+            <div class="choice">
+                <input type="checkbox" id="sWASH" name="strategy_areas" value="WASH">
+                <label for="sWASH">WASH</label>
+            </div>
+
+            <div class="choice">
+                <input type="checkbox" id="sGender" name="strategy_areas" value="Gender equality">
+                <label for="sGender">Gender equality</label>
+            </div>
+
+            <div class="choice">
+                <input type="checkbox" id="sSustainability" name="strategy_areas" value="Sustainability">
+                <label for="sSustainability">Sustainability</label>
+            </div>
+        </div>
+    </div>
+
+
+    <h3 class="subheading">Sustainable Development Goals (SDGs)</h3>
+
+    <div class="field">
+        <label>Select all relevant SDGs</label>
+
+        <div class="choice-grid">
+
+            <div class="choice"><input type="checkbox" name="sdgs" value="SDG 1 – No Poverty" id="sdg1"><label for="sdg1">SDG 1 — No Poverty</label></div>
+            <div class="choice"><input type="checkbox" name="sdgs" value="SDG 2 – Zero Hunger" id="sdg2"><label for="sdg2">SDG 2 — Zero Hunger</label></div>
+            <div class="choice"><input type="checkbox" name="sdgs" value="SDG 3 – Good Health and Well-being" id="sdg3"><label for="sdg3">SDG 3 — Health</label></div>
+            <div class="choice"><input type="checkbox" name="sdgs" value="SDG 4 – Quality Education" id="sdg4"><label for="sdg4">SDG 4 — Education</label></div>
+            <div class="choice"><input type="checkbox" name="sdgs" value="SDG 5 – Gender Equality" id="sdg5"><label for="sdg5">SDG 5 — Gender Equality</label></div>
+            <div class="choice"><input type="checkbox" name="sdgs" value="SDG 6 – Clean Water and Sanitation" id="sdg6"><label for="sdg6">SDG 6 — WASH</label></div>
+            <div class="choice"><input type="checkbox" name="sdgs" value="SDG 7 – Affordable and Clean Energy" id="sdg7"><label for="sdg7">SDG 7 — Clean Energy</label></div>
+            <div class="choice"><input type="checkbox" name="sdgs" value="SDG 8 – Decent Work and Economic Growth" id="sdg8"><label for="sdg8">SDG 8 — Decent Work</label></div>
+            <div class="choice"><input type="checkbox" name="sdgs" value="SDG 10 – Reduced Inequalities" id="sdg10"><label for="sdg10">SDG 10 — Reduced Inequalities</label></div>
+            <div class="choice"><input type="checkbox" name="sdgs" value="SDG 11 – Sustainable Communities" id="sdg11"><label for="sdg11">SDG 11 — Sustainable Communities</label></div>
+            <div class="choice"><input type="checkbox" name="sdgs" value="SDG 12 – Responsible Consumption and Production" id="sdg12"><label for="sdg12">SDG 12 — Responsible Production</label></div>
+            <div class="choice"><input type="checkbox" name="sdgs" value="SDG 17 – Partnerships for the Goals" id="sdg17"><label for="sdg17">SDG 17 — Partnerships</label></div>
+
+        </div>
+    </div>
+
+
+    <h3 class="subheading">Cultural Application & Gender Equality</h3>
+
+    <div class="field">
+        <label>How effectively were cultural norms and gender considerations integrated?</label>
+
+        <div class="rating">
+            <input type="radio" id="gender5" name="gender_rating" value="5">
+            <label for="gender5">★</label>
+            <input type="radio" id="gender4" name="gender_rating" value="4">
+            <label for="gender4">★</label>
+            <input type="radio" id="gender3" name="gender_rating" value="3">
+            <label for="gender3">★</label>
+            <input type="radio" id="gender2" name="gender_rating" value="2">
+            <label for="gender2">★</label>
+            <input type="radio" id="gender1" name="gender_rating" value="1">
+            <label for="gender1">★</label>
+        </div>
+        <div class="rating-text">1 = Very limited · 5 = Excellent</div>
+    </div>
+
+
+    <h3 class="subheading">Sustainability</h3>
+
+    <div class="field">
+        <label>How sustainable is the project after funding ends?</label>
+
+        <div class="rating">
+            <input type="radio" id="sustain5" name="sustainability_rating" value="5">
+            <label for="sustain5">★</label>
+            <input type="radio" id="sustain4" name="sustainability_rating" value="4">
+            <label for="sustain4">★</label>
+            <input type="radio" id="sustain3" name="sustainability_rating" value="3">
+            <label for="sustain3">★</label>
+            <input type="radio" id="sustain2" name="sustainability_rating" value="2">
+            <label for="sustain2">★</label>
+            <input type="radio" id="sustain1" name="sustainability_rating" value="1">
+            <label for="sustain1">★</label>
+        </div>
+        <div class="rating-text">1 = Not sustainable · 5 = Highly sustainable</div>
+    </div>
+
+    <div class="field">
+        <label>Which sustainability mechanisms are in place?</label>
+
+        <div class="choice-grid">
+
+            <div class="choice">
+                <input type="checkbox" name="sustainability_mechanisms" value="Community ownership" id="sus1">
+                <label for="sus1">Community ownership</label>
+            </div>
+
+            <div class="choice">
+                <input type="checkbox" name="sustainability_mechanisms" value="Local management committee" id="sus2">
+                <label for="sus2">Management committee</label>
+            </div>
+
+            <div class="choice">
+                <input type="checkbox" name="sustainability_mechanisms" value="Maintenance fund" id="sus3">
+                <label for="sus3">Maintenance fund</label>
+            </div>
+
+            <div class="choice">
+                <input type="checkbox" name="sustainability_mechanisms" value="Local technical capacity" id="sus4">
+                <label for="sus4">Local technical capacity</label>
+            </div>
+
+            <div class="choice">
+                <input type="checkbox" name="sustainability_mechanisms" value="Training and capacity building" id="sus5">
+                <label for="sus5">Training / capacity building</label>
+            </div>
+
+            <div class="choice">
+                <input type="checkbox" name="sustainability_mechanisms" value="Continued monitoring" id="sus6">
+                <label for="sus6">Continued monitoring</label>
+            </div>
+
+            <div class="choice">
+                <input type="checkbox" name="sustainability_mechanisms" value="Income generating mechanism" id="sus7">
+                <label for="sus7">Income generation</label>
+            </div>
+
+        </div>
+    </div>
+
+
+    <h3 class="subheading">Complaints & Feedback Mechanism</h3>
+
+    <div class="grid">
+
+        <div class="field">
+            <label>Was a complaints mechanism available?</label>
+
+            <div class="choice-grid">
+                <div class="choice">
+                    <input type="radio" name="complaints_mechanism" value="Yes" id="crmYes">
+                    <label for="crmYes">Yes</label>
+                </div>
+                <div class="choice">
+                    <input type="radio" name="complaints_mechanism" value="No" id="crmNo">
+                    <label for="crmNo">No</label>
+                </div>
+            </div>
+        </div>
+
+        <div class="field">
+            <label>Number of complaints received</label>
+            <input type="number" min="0" name="complaints_number">
+        </div>
+
+    </div>
+
+    <div class="field">
+        <label>What types of complaints or feedback were received?</label>
+
+        <div class="complaint-options">
+
+            <div class="checkbox-row">
+                <input type="checkbox" name="complaint_types" value="Beneficiary selection">
+                <span>Beneficiary selection</span>
+            </div>
+
+            <div class="checkbox-row">
+                <input type="checkbox" name="complaint_types" value="Distribution / targeting">
+                <span>Distribution / targeting</span>
+            </div>
+
+            <div class="checkbox-row">
+                <input type="checkbox" name="complaint_types" value="Quality of assistance">
+                <span>Quality of assistance</span>
+            </div>
+
+            <div class="checkbox-row">
+                <input type="checkbox" name="complaint_types" value="Quantity of assistance">
+                <span>Quantity of assistance</span>
+            </div>
+
+            <div class="checkbox-row">
+                <input type="checkbox" name="complaint_types" value="Staff conduct">
+                <span>Staff conduct</span>
+            </div>
+
+            <div class="checkbox-row">
+                <input type="checkbox" name="complaint_types" value="Delay">
+                <span>Delay</span>
+            </div>
+
+            <div class="checkbox-row">
+                <input type="checkbox" name="complaint_types" value="Access">
+                <span>Access</span>
+            </div>
+
+            <div class="checkbox-row">
+                <input type="checkbox" name="complaint_types" value="Gender / discrimination">
+                <span>Gender / discrimination</span>
+            </div>
+
+            <div class="checkbox-row">
+                <input type="checkbox" name="complaint_types" value="Safeguarding">
+                <span>Safeguarding</span>
+            </div>
+
+            <div class="checkbox-row">
+                <input type="checkbox" name="complaint_types" value="Other">
+                <span>Other</span>
+            </div>
+
+            <div class="checkbox-row">
+                <input type="checkbox" name="complaint_types" value="No complaints">
+                <span>No complaints</span>
+            </div>
+
+        </div>
+    </div>
+
+
+    <h3 class="subheading">Challenges & Performance</h3>
+
+    <div class="grid">
+
+        <div class="field">
+            <label>Overall project performance</label>
+            <div class="rating">
+                <input type="radio" id="performance5" name="performance_rating" value="5">
+                <label for="performance5">★</label>
+                <input type="radio" id="performance4" name="performance_rating" value="4">
+                <label for="performance4">★</label>
+                <input type="radio" id="performance3" name="performance_rating" value="3">
+                <label for="performance3">★</label>
+                <input type="radio" id="performance2" name="performance_rating" value="2">
+                <label for="performance2">★</label>
+                <input type="radio" id="performance1" name="performance_rating" value="1">
+                <label for="performance1">★</label>
+            </div>
+        </div>
+
+        <div class="field">
+            <label>Did the project face significant challenges?</label>
+
+            <div class="choice-grid">
+                <div class="choice">
+                    <input type="radio" name="significant_challenges" value="Yes" id="challengeYes">
+                    <label for="challengeYes">Yes</label>
+                </div>
+                <div class="choice">
+                    <input type="radio" name="significant_challenges" value="No" id="challengeNo">
+                    <label for="challengeNo">No</label>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="field">
+        <label>Which challenges were encountered?</label>
+
+        <div class="choice-grid">
+
+            <div class="choice"><input type="checkbox" name="challenge_types" value="Access / transport" id="ch1"><label for="ch1">Access / transport</label></div>
+            <div class="choice"><input type="checkbox" name="challenge_types" value="Procurement" id="ch2"><label for="ch2">Procurement</label></div>
+            <div class="choice"><input type="checkbox" name="challenge_types" value="Funding" id="ch3"><label for="ch3">Funding</label></div>
+            <div class="choice"><input type="checkbox" name="challenge_types" value="Weather / climate" id="ch4"><label for="ch4">Weather / climate</label></div>
+            <div class="choice"><input type="checkbox" name="challenge_types" value="Security" id="ch5"><label for="ch5">Security</label></div>
+            <div class="choice"><input type="checkbox" name="challenge_types" value="Beneficiary selection" id="ch6"><label for="ch6">Beneficiary selection</label></div>
+            <div class="choice"><input type="checkbox" name="challenge_types" value="Stakeholder engagement" id="ch7"><label for="ch7">Stakeholder engagement</label></div>
+            <div class="choice"><input type="checkbox" name="challenge_types" value="Staff capacity" id="ch8"><label for="ch8">Staff capacity</label></div>
+            <div class="choice"><input type="checkbox" name="challenge_types" value="Community participation" id="ch9"><label for="ch9">Community participation</label></div>
+            <div class="choice"><input type="checkbox" name="challenge_types" value="Other" id="ch10"><label for="ch10">Other</label></div>
+
+        </div>
+    </div>
+
+
+    <h3 class="subheading">Adaptive Management</h3>
+
+    <div class="field">
+        <label>Were changes made to the original plan?</label>
+
+        <div class="choice-grid">
+            <div class="choice">
+                <input type="radio" name="adaptive_change" value="No" id="adaptNo">
+                <label for="adaptNo">No changes</label>
+            </div>
+
+            <div class="choice">
+                <input type="radio" name="adaptive_change" value="Minor" id="adaptMinor">
+                <label for="adaptMinor">Minor changes</label>
+            </div>
+
+            <div class="choice">
+                <input type="radio" name="adaptive_change" value="Major" id="adaptMajor">
+                <label for="adaptMajor">Major changes</label>
+            </div>
+        </div>
+    </div>
+
+
+    <h3 class="subheading">Risk Management</h3>
+
+    <div class="grid">
+
+        <div class="field">
+            <label>Overall effectiveness of risk management</label>
+
+            <div class="rating">
+                <input type="radio" id="risk5" name="risk_rating" value="5">
+                <label for="risk5">★</label>
+                <input type="radio" id="risk4" name="risk_rating" value="4">
+                <label for="risk4">★</label>
+                <input type="radio" id="risk3" name="risk_rating" value="3">
+                <label for="risk3">★</label>
+                <input type="radio" id="risk2" name="risk_rating" value="2">
+                <label for="risk2">★</label>
+                <input type="radio" id="risk1" name="risk_rating" value="1">
+                <label for="risk1">★</label>
+            </div>
+        </div>
+
+        <div class="field">
+            <label>Risk situation compared with project start</label>
+
+            <select name="risk_change">
+                <option value="">Select...</option>
+                <option>Significantly improved</option>
+                <option>Improved</option>
+                <option>About the same</option>
+                <option>Worsened</option>
+                <option>Significantly worsened</option>
+            </select>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================================================
+     SECTION 6 — LONG ANSWERS
+========================================================= -->
+
+<section class="card">
+
+    <div class="section-heading">
+        <div class="section-number">06</div>
+        <div>
+            <h2 data-en="Qualitative Project Reflection"
+                data-fr="Réflexion qualitative sur le projet">
+                Qualitative Project Reflection
+            </h2>
+            <p data-en="Please provide concise, evidence-based answers"
+               data-fr="Veuillez fournir des réponses concises et fondées sur des éléments concrets">
+               Please provide concise, evidence-based answers
+            </p>
+        </div>
+    </div>
+
+    <div class="field">
+        <label>Beneficiary Selection Criterion <span class="required">*</span></label>
+        <textarea name="selection_criterion" maxlength="2200" required></textarea>
+        <div class="word-limit">
+            <span>Maximum 350 words</span>
+            <span class="counter">0 / 350 words</span>
+        </div>
+    </div>
+
+    <div class="field">
+        <label>How did you implement the project from start to finish? <span class="required">*</span></label>
+        <textarea name="implementation_process" maxlength="7000" required></textarea>
+        <div class="word-limit">
+            <span>Maximum 1,100 words</span>
+            <span class="counter">0 / 1,100 words</span>
+        </div>
+    </div>
+
+    <div class="field">
+        <label>What challenges or problems did you face, and how did you overcome them? <span class="required">*</span></label>
+        <textarea name="challenges_solutions" maxlength="7000" required></textarea>
+        <div class="word-limit">
+            <span>Maximum 1,100 words</span>
+            <span class="counter">0 / 1,100 words</span>
+        </div>
+    </div>
+
+    <div class="field">
+        <label>What complaints did you receive and how did you address them?</label>
+        <textarea name="complaints_response" maxlength="1800"></textarea>
+        <div class="word-limit">
+            <span>Maximum 300 words</span>
+            <span class="counter">0 / 300 words</span>
+        </div>
+    </div>
+
+    <div class="field">
+        <label>What was the impact on the beneficiaries? <span class="required">*</span></label>
+        <textarea name="beneficiary_impact" maxlength="7000" required></textarea>
+        <div class="word-limit">
+            <span>Maximum 1,100 words</span>
+            <span class="counter">0 / 1,100 words</span>
+        </div>
+    </div>
+
+    <div class="field">
+        <label>How were communities involved in this project? (e.g. volunteers, labour workers, committees)</label>
+        <textarea name="community_involvement" maxlength="1800"></textarea>
+        <div class="word-limit">
+            <span>Maximum 300 words</span>
+            <span class="counter">0 / 300 words</span>
+        </div>
+    </div>
+
+    <div class="field">
+        <label>What were the differences in risk management compared with the start of the project?</label>
+        <textarea name="risk_management_difference" maxlength="1800"></textarea>
+        <div class="word-limit">
+            <span>Maximum 300 words</span>
+            <span class="counter">0 / 300 words</span>
+        </div>
+    </div>
+
+    <div class="field">
+        <label>Please explain how this project was in line with MH's programme strategy and the Sustainable Development Goals (SDGs).</label>
+        <textarea name="strategy_sdgs_explanation" maxlength="2200"></textarea>
+        <div class="word-limit">
+            <span>Maximum 350 words</span>
+            <span class="counter">0 / 350 words</span>
+        </div>
+    </div>
+
+    <div class="field">
+        <label>What lessons were learnt?</label>
+        <textarea name="lessons_learnt" maxlength="2200"></textarea>
+        <div class="word-limit">
+            <span>Maximum 350 words</span>
+            <span class="counter">0 / 350 words</span>
+        </div>
+    </div>
+
+</section>
+
+
+<!-- =========================================================
+     SECTION 7 — SUBMISSION
+========================================================= -->
+
+<section class="card submit-area">
+
+    <h2 data-en="Ready to submit your project feedback?"
+        data-fr="Prêt à envoyer votre rapport de projet ?">
+        Ready to submit your project feedback?
+    </h2>
+
+    <p data-en="Please review your responses before submitting. The completed form will be sent to Muslim Hands France."
+       data-fr="Veuillez vérifier vos réponses avant l'envoi. Le formulaire complété sera envoyé à Muslim Hands France.">
+       Please review your responses before submitting. The completed form will be sent to Muslim Hands France.
+    </p>
+
+    <button class="primary" type="submit"
+            data-en="Submit Feedback Report"
+            data-fr="Envoyer le rapport">
+        Submit Feedback Report
+    </button>
+    
+    <div class="success-message" id="successMessage">
+        Your report has been prepared for submission. Please confirm the email window if your email application opens.
+    </div>
+
+</section>
+
+</form>
+
+</div>
+
+
+<script>
+
+/* =========================================================
+   LANGUAGE SWITCHER
+========================================================= */
+
+let currentLanguage = "en";
+
+function setLanguage(language) {
+
+    currentLanguage = language;
+
+    document.querySelectorAll(".language-switcher button")
+        .forEach(btn => btn.classList.remove("active"));
+
+    event.target.classList.add("active");
+
+    document.querySelectorAll("[data-en]").forEach(element => {
+
+        if (element.tagName === "INPUT" || element.tagName === "TEXTAREA") {
+            return;
+        }
+
+        element.textContent = element.getAttribute("data-" + language);
+    });
+
+}
+
+
+/* =========================================================
+   WORD COUNTERS
+========================================================= */
+
+function countWords(text) {
+
+    return text.trim()
+        ? text.trim().split(/\s+/).length
+        : 0;
+
+}
+
+document.querySelectorAll("textarea[maxlength]").forEach(textarea => {
+
+    const counter = textarea.parentElement.querySelector(".counter");
+
+    if (!counter) return;
+
+    const maxWords =
+        textarea.parentElement
+        .querySelector(".word-limit span")
+        ?.textContent
+        .match(/\d[\d,]*/)?.[0]
+        ?.replace(",", "");
+
+    textarea.addEventListener("input", () => {
+
+        const words = countWords(textarea.value);
+
+        counter.textContent =
+            words + " / " + Number(maxWords).toLocaleString() + " words";
+
+        if (words > Number(maxWords)) {
+            counter.classList.add("over");
+        } else {
+            counter.classList.remove("over");
+        }
+
+    });
+
+});
+
+
+/* =========================================================
+   DYNAMIC PROJECT OUTPUT ROWS
+========================================================= */
+
+function addOutput() {
+
+    const list = document.getElementById("outputsList");
+
+    const row = document.createElement("div");
+
+    row.className = "dynamic-row";
+
+    row.innerHTML = `
+        <input name="output_item[]" placeholder="Item / service">
+        <input name="output_quantity[]" placeholder="Quantity Produced">
+        <input name="output_unit[]" placeholder="Unit per person">
+        <input name="output_actual[]" placeholder="Actual delivered">
+        <button type="button" class="remove-btn" onclick="removeRow(this)">×</button>
+    `;
+
+    list.appendChild(row);
+
+}
+
+
+function removeRow(button) {
+
+    const rows = document.querySelectorAll("#outputsList .dynamic-row");
+
+    if (rows.length > 1) {
+        button.parentElement.remove();
+    }
+
+}
+
+
+/* =========================================================
+   AUTOMATIC FINANCIAL VARIANCE
+========================================================= */
+
+const approvedLocal =
+    document.querySelector('[name="approved_budget_local"]');
+
+const actualLocal =
+    document.querySelector('[name="actual_expenditure_local"]');
+
+const varianceLocal =
+    document.querySelector('[name="variance_local"]');
+
+const approvedEUR =
+    document.querySelector('[name="approved_budget_eur"]');
+
+const actualEUR =
+    document.querySelector('[name="actual_expenditure_eur"]');
+
+const varianceEUR =
+    document.querySelector('[name="variance_eur"]');
+
+
+function calculateVariance() {
+
+    if (approvedLocal.value !== "" && actualLocal.value !== "") {
+        varianceLocal.value =
+            (Number(approvedLocal.value) -
+             Number(actualLocal.value)).toFixed(2);
+    }
+
+    if (approvedEUR.value !== "" && actualEUR.value !== "") {
+        varianceEUR.value =
+            (Number(approvedEUR.value) -
+             Number(actualEUR.value)).toFixed(2);
+    }
+
+}
+
+approvedLocal.addEventListener("input", calculateVariance);
+actualLocal.addEventListener("input", calculateVariance);
+approvedEUR.addEventListener("input", calculateVariance);
+actualEUR.addEventListener("input", calculateVariance);
+
+
+/* =========================================================
+   PROGRESS INDICATOR
+========================================================= */
+
+
+/* =========================================================
+   OPTIONAL LOGO SETUP
+=========================================================
+
+   When you upload the logo, replace:
+
+   const logoPath = "YOUR_LOGO_FILE.png";
+
+   with the actual logo file path.
+
+========================================================= */
+
+</script>
+<script>
+document.getElementById("submitReportBtn").addEventListener("click", async function () {
+
+    const button = this;
+
+    // Find the main form
+    const form = document.querySelector("form");
+
+    if (!form) {
+        alert("Form not found.");
+        return;
+    }
+
+    // Ask for confirmation
+    const confirmed = confirm(
+        "Are you sure you want to submit this report?"
+    );
+
+    if (!confirmed) {
+        return;
+    }
+
+    // Prevent multiple clicks
+    button.disabled = true;
+    button.textContent = "Submitting...";
+
+    try {
+
+        // Clone the form so we don't modify the actual page
+        const formClone = form.cloneNode(true);
+
+        // Copy current values into cloned inputs
+        const originalInputs = form.querySelectorAll(
+            "input, textarea, select"
+        );
+
+        const clonedInputs = formClone.querySelectorAll(
+            "input, textarea, select"
+        );
+
+        originalInputs.forEach((original, index) => {
+
+            const cloned = clonedInputs[index];
+
+            if (!cloned) return;
+
+            // Input fields
+            if (
+                original.tagName === "INPUT" &&
+                original.type !== "checkbox" &&
+                original.type !== "radio"
+            ) {
+                cloned.setAttribute(
+                    "value",
+                    original.value
+                );
+            }
+
+            // Textareas
+            if (original.tagName === "TEXTAREA") {
+                cloned.textContent = original.value;
+            }
+
+            // Select dropdowns
+            if (original.tagName === "SELECT") {
+
+                Array.from(cloned.options).forEach(
+                    (option, optionIndex) => {
+
+                        option.selected =
+                            original.options[optionIndex].selected;
+
+                    }
+                );
+            }
+
+            // Checkboxes and radio buttons
+            if (
+                original.type === "checkbox" ||
+                original.type === "radio"
+            ) {
+
+                if (original.checked) {
+                    cloned.setAttribute("checked", "checked");
+                } else {
+                    cloned.removeAttribute("checked");
+                }
+
+            }
+
+        });
+
+        // Create complete HTML document
+        const completeHTML = `
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Project Report</title>
+
+    <style>
+
+        ${Array.from(document.styleSheets)
+            .map(sheet => {
+                try {
+                    return Array.from(sheet.cssRules)
+                        .map(rule => rule.cssText)
+                        .join("\n");
+                } catch (e) {
+                    return "";
+                }
+            })
+            .join("\n")
+        }
+
+        body {
+            background: white !important;
+        }
+
+        button {
+            display: none !important;
+        }
+
+        input,
+        textarea,
+        select {
+            color: black !important;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    ${formClone.outerHTML}
+
+</body>
+
+</html>
+`;
+
+        // Send form to backend
+        const response = await fetch(
+            "http://localhost:3000/submit-report",
+            {
+                method: "POST",
+
+                headers: {
+                    "Content-Type": "application/json"
+                },
+
+                body: JSON.stringify({
+                    html: completeHTML
+                })
+            }
+        );
+
+        const result = await response.json();
+
+        if (response.ok) {
+
+            alert(
+                "Report submitted successfully!"
+            );
+
+            button.textContent = "Report Submitted";
+
+        } else {
+
+            throw new Error(
+                result.message ||
+                "Something went wrong."
+            );
+
+        }
+
+    } catch (error) {
+
+        console.error(error);
+
+        alert(
+            "There was a problem submitting the report. Please try again."
+        );
+
+        button.disabled = false;
+        button.textContent = "Submit Report";
+
+    }
+
+});
+</script>
+</body>
+</html>
